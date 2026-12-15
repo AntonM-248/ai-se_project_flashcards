@@ -11,3 +11,5 @@ Flashcard viewing and storage
 ## Technologies used
 
 HTML, CSS, JavaScript
+
+Check out [this site](https://antonm-248.github.io/ai-se_project_flashcards/) on GitHub Pages.
