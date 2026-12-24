@@ -1,0 +1,46 @@
+.decks__wrapping-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 20px;
+}
+
+.decks__title {
+  margin-top: 0px;
+  margin-bottom: 40px;
+  font-weight: 700;
+  font-size: 40px;
+}
+
+.decks__list {
+  margin: 0px;
+  padding: 0px;
+  list-style-type: none;
+  display: flex;
+  gap: 20px;
+}
+
+.decks__list__display-contents {
+  display: contents;
+}
+
+.decks__new-deck-btn {
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1.2;
+  color: #1a1a1a80;
+  width: 325px;
+  height: 205px;
+  padding: 20px;
+  background-color: lightgrey;
+  display: flex;
+  flex-wrap: wrap;
+  border-radius: 20px;
+  cursor: pointer;
+  box-sizing: border-box;
+  border: none;
+}
+
+.decks__new-deck-btn:hover {
+  background-color: #c5c5c5;
+  color: #1a1a1a;
+}
