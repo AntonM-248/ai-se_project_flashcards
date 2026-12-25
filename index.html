@@ -33,11 +33,11 @@
       </nav>
     </header>
     <main class="page__main-content">
-      <section id="home" class="decks">
-        <h2 class="decks__title">My Decks</h2>
-        <div class="decks__wrapping-row">
-          <ul class="decks__list decks__list__display-contents"></ul>
-          <button class="decks__new-deck-btn" type="button">+ New Deck</button>
+      <section id="home" class="gallery">
+        <h2 class="gallery__title">My Decks</h2>
+        <div class="gallery__wrapping-row">
+          <ul class="gallery__list gallery__list__display-contents"></ul>
+          <button class="gallery__new-card-btn" type="button">+ New Deck</button>
         </div>
       </section>
       <section id="carousel" class="carousel" style="display: none">
@@ -71,13 +71,13 @@
       <p class="footer__text">&copy; 2026 Anton Marku</p>
     </footer>
     <template id="deck-template">
-      <li class="deck deck_color_green">
-        <a class="deck__link" href="#"></a>
-        <div class="deck__title"></div>
-        <div class="deck__row">
-          <p class="deck__count"></p>
+      <li class="card card_color_green">
+        <a class="card__link" href="#"></a>
+        <div class="card__title"></div>
+        <div class="card__row">
+          <p class="card__count"></p>
           <button
-            class="deck__delete-btn"
+            class="card__delete-btn"
             aria-label="Delete this deck."
             type="button"
           ></button>

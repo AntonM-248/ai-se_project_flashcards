@@ -3,7 +3,7 @@ import { hexToString } from "./colors.js";
 import { renderCarouselView } from "./carousel.js";
 
 const deckTemplate = document.querySelector("#deck-template");
-const decksList = document.querySelector(".decks__list");
+const galleryList = document.querySelector(".gallery__list");
 const homeSection = document.querySelector("#home");
 const carouselSection = document.querySelector("#carousel");
 const notFoundSection = document.querySelector("#not-found");
@@ -12,26 +12,26 @@ let currentDeckID;
 
 function createDeckEl(item) {
   const deckElement = deckTemplate.content
-    .querySelector(".deck")
+    .querySelector(".card")
     .cloneNode(true);
-  const deckLink = deckElement.querySelector(".deck__link");
+  const deckLink = deckElement.querySelector(".card__link");
   deckLink.href = `#carousel/${item.id}`;
   deckLink.addEventListener("click", () => {
     currentDeckID = item.id;
   });
   deckElement
-    .querySelector(".deck__delete-btn")
+    .querySelector(".card__delete-btn")
     .addEventListener("click", () => {
       deckElement.remove();
     });
-  deckElement.querySelector(".deck__title").textContent = item.name;
-  deckElement.querySelector(".deck__count").textContent =
+  deckElement.querySelector(".card__title").textContent = item.name;
+  deckElement.querySelector(".card__count").textContent =
     `${item.cards.length} cards`;
 
   const color = hexToString(item.color);
-  deckElement.classList.remove("deck_color_green");
+  deckElement.classList.remove("card_color_green");
   if (color) {
-    deckElement.classList.add(`deck_color_${color}`);
+    deckElement.classList.add(`card_color_${color}`);
   }
 
   return deckElement;
@@ -39,7 +39,7 @@ function createDeckEl(item) {
 
 function renderDeckEl(item) {
   const deckElement = createDeckEl(item);
-  decksList.prepend(deckElement);
+  galleryList.prepend(deckElement);
 }
 
 function renderHomeView() {
@@ -48,8 +48,8 @@ function renderHomeView() {
   carouselSection.style.display = "none";
   notFoundSection.style.display = "none";
 
-  if (deckTemplate && decksList) {
-    decksList.innerHTML = "";
+  if (deckTemplate && galleryList) {
+    galleryList.innerHTML = "";
     decks.forEach(renderDeckEl);
   }
 }
