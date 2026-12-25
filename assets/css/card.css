@@ -17,6 +17,11 @@
   z-index: 1;
 }
 
+.card__link:hover {
+  border-radius: 20px;
+  box-shadow: inset 0 0 0 2px #1a1a1a40;
+}
+
 .card__title {
   font-size: 24px;
   font-weight: 700;
@@ -37,8 +42,7 @@
   margin: 0;
 }
 
-.card__delete-btn {
-  background-image: url("../images/delete.svg");
+.card__btn {
   z-index: 2;
   width: 24px;
   height: 24px;
@@ -51,8 +55,26 @@
   background-size: contain;
 }
 
-.card__delete-btn:hover {
+.card__btn:hover {
   opacity: 100%;
+}
+
+.card__btn_type_delete {
+  background-image: url("../images/delete.svg");
+}
+
+.card__btn_type_flip {
+  background-image: url("../images/flip.svg");
+}
+
+.gallery_type_deck-view .card__btn_type_delete,
+.gallery_type_deck-view .card__btn_type_flip {
+  opacity: 100%;
+}
+
+.gallery_type_deck-view .card__btn_type_delete:hover,
+.gallery_type_deck-view .card__btn_type_flip:hover {
+  opacity: 70%;
 }
 
 .card_color_green {
@@ -77,4 +99,8 @@
 
 .card_color_orange {
   background-color: #ee955e;
+}
+
+.card_color_white {
+  background-color: #fff;
 }
