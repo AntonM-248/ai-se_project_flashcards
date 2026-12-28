@@ -1,7 +1,8 @@
 .gallery__wrapping-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 18px 20px;
+  display: grid;
+  grid-template-columns: min(100%, 353px);
+  justify-content: center;
+  gap: 20px;
 }
 
 .gallery__title {
@@ -9,6 +10,13 @@
   margin-bottom: 40px;
   font-weight: 700;
   font-size: 40px;
+}
+
+@media (max-width: 600px) {
+  .gallery__title {
+    margin-bottom: 20px;
+    font-size: 32px;
+  }
 }
 
 .gallery_type_deck-view .gallery__header {
@@ -74,9 +82,23 @@
   border: none;
 }
 
+#home .card,
+#home .gallery__new-card-btn {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 325 / 205;
+}
+
 .gallery__new-card-btn:hover {
   background-color: #c5c5c5;
   color: #1a1a1a;
+}
+
+@media (min-width: 800px) {
+  #home .gallery__wrapping-row {
+    grid-template-columns: repeat(auto-fit, 325px);
+    justify-content: start;
+  }
 }
 
 .gallery_type_deck-view .gallery__wrapping-row {

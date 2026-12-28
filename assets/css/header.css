@@ -18,3 +18,16 @@
   font-size: 24px;
   line-height: 1.2;
 }
+
+@media (max-width: 600px) {
+  .header__title {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 360px) {
+  .header__link,
+  .header__title {
+    font-size: 16px;
+  }
+}
