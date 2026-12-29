@@ -25,3 +25,8 @@ HTML, CSS, JavaScript
 ## Live site
 
 [Open Flashy Flash on GitHub Pages](https://antonm-248.github.io/ai-se_project_flashcards/).
+
+## Project Pitch Video
+
+Check out [this video](https://www.loom.com/share/97b0b404962d4470810e454fcd09d1e5), where I describe my
+project and some challenges I faced while building it.
