@@ -51,12 +51,17 @@
         </div>
         <div class="gallery__wrapping-row">
           <ul class="gallery__list gallery__list_display-contents"></ul>
-          <button type="button" class="gallery__new-card-btn">+ New Card</button>
+          <button
+            type="button"
+            class="gallery__new-card-btn gallery__new-card-btn_location_deck-view"
+          >
+            + New Card
+          </button>
         </div>
       </section>
       <section id="carousel" class="carousel" style="display: none">
         <h2 class="carousel__title">HTML Tags Deck &middot; 1/10</h2>
-        <div class="carousel__row">
+        <div class="carousel__grid">
           <button
             type="button"
             aria-label="Go to previous card in deck"
@@ -70,12 +75,12 @@
             aria-label="Go to next card in deck"
             class="carousel__btn carousel__btn_type_right"
           ></button>
+          <button
+            type="button"
+            aria-label="Flip the flash card"
+            class="carousel__btn carousel__btn_type_flip"
+          ></button>
         </div>
-        <button
-          type="button"
-          aria-label="Flip the flash card"
-          class="carousel__btn carousel__btn_type_flip"
-        ></button>
       </section>
       <section id="not-found" class="not-found" style="display: none">
         <h2>404 Not Found</h2>

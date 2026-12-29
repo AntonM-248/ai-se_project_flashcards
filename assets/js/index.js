@@ -11,6 +11,20 @@ const practiceButton = document.querySelector(".gallery__practice-btn");
 const carouselSection = document.querySelector("#carousel");
 const notFoundSection = document.querySelector("#not-found");
 const mainContent = document.querySelector(".page__main-content");
+const page = document.querySelector(".page");
+const viewSections = [
+  homeSection,
+  deckViewSection,
+  carouselSection,
+  notFoundSection,
+];
+
+function showView(currentSection, display) {
+  viewSections.forEach((section) => {
+    section.style.display = "none";
+  });
+  currentSection.style.display = display;
+}
 
 function createDeckEl(item) {
   const deckElement = deckTemplate.content
@@ -42,12 +56,10 @@ function renderDeckEl(item) {
 }
 
 function renderHomeView() {
+  page.classList.remove("page_no-mobile-bar");
   mainContent.classList.remove("page__main-content_location_carousel");
   mainContent.classList.remove("page__main-content_location_deck-view");
-  homeSection.style.display = "block";
-  deckViewSection.style.display = "none";
-  carouselSection.style.display = "none";
-  notFoundSection.style.display = "none";
+  showView(homeSection, "block");
 
   if (deckTemplate && galleryList) {
     galleryList.innerHTML = "";
@@ -56,12 +68,10 @@ function renderHomeView() {
 }
 
 function renderNotFoundView() {
+  page.classList.add("page_no-mobile-bar");
   mainContent.classList.remove("page__main-content_location_carousel");
   mainContent.classList.remove("page__main-content_location_deck-view");
-  homeSection.style.display = "none";
-  deckViewSection.style.display = "none";
-  carouselSection.style.display = "none";
-  notFoundSection.style.display = "flex";
+  showView(notFoundSection, "flex");
 }
 
 function router() {
@@ -74,12 +84,10 @@ function router() {
     const deck = getDeckByID(deckId);
 
     if (deck) {
+      page.classList.add("page_no-mobile-bar");
       mainContent.classList.add("page__main-content_location_carousel");
       mainContent.classList.remove("page__main-content_location_deck-view");
-      homeSection.style.display = "none";
-      deckViewSection.style.display = "none";
-      carouselSection.style.display = "flex";
-      notFoundSection.style.display = "none";
+      showView(carouselSection, "flex");
       renderCarouselView(deck);
     } else {
       renderNotFoundView();
@@ -91,10 +99,7 @@ function router() {
     if (deck) {
       mainContent.classList.remove("page__main-content_location_carousel");
       mainContent.classList.add("page__main-content_location_deck-view");
-      homeSection.style.display = "none";
-      deckViewSection.style.display = "block";
-      carouselSection.style.display = "none";
-      notFoundSection.style.display = "none";
+      showView(deckViewSection, "block");
       practiceButton.onclick = () => {
         window.location.hash = `carousel/${deckId}`;
       };

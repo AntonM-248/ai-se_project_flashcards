@@ -16,9 +16,3 @@
   margin: 0;
   padding: 0;
 }
-
-@media (max-width: 360px) {
-  .nav__links {
-    gap: 18px;
-  }
-}

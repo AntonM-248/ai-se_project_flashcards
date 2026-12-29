@@ -1,6 +1,7 @@
 import { hexToString } from "./colors.js";
 
 function renderDeckView(deck) {
+  document.querySelector(".page").classList.remove("page_no-mobile-bar");
   const deckView = document.querySelector("#deck-view");
   const deckTitle = deckView.querySelector(".gallery__title");
   const cardList = deckView.querySelector(".gallery__list");

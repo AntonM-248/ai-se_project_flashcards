@@ -5,3 +5,12 @@
   letter-spacing: -0.16px;
   color: #00000080;
 }
+
+@media (max-width: 600px) {
+  .footer {
+    position: fixed;
+    bottom: 30px;
+    left: 20px;
+    z-index: 4;
+  }
+}
