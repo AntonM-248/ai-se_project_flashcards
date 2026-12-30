@@ -25,7 +25,7 @@
     position: fixed;
     right: 20px;
     left: 20px;
-    bottom: 90px;
+    bottom: 70px;
     z-index: 3;
     width: auto;
     height: 54px;
@@ -37,7 +37,7 @@
   .gallery__practice-btn {
     position: fixed;
     right: 20px;
-    bottom: 90px;
+    bottom: 70px;
     z-index: 3;
     width: calc(50% - 30px);
   }
@@ -51,8 +51,8 @@
     width: calc(50% - 30px);
     height: 54px;
     margin: 0;
-    background-color: #1a1a1a;
-    color: #ececec;
+    background-color: #cccccc;
+    color: #1a1a1a;
   }
 
   .page_no-mobile-bar::after {
@@ -60,7 +60,6 @@
   }
 
   .page_no-mobile-bar .page__main-content {
-    margin-top: 0;
     margin-bottom: 0;
   }
 
