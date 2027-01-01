@@ -6,14 +6,17 @@ import { renderDeckView } from "./deck-view.js";
 const deckTemplate = document.querySelector("#deck-template");
 const galleryList = document.querySelector(".gallery__list");
 const homeSection = document.querySelector("#home");
+const newDeckButton = document.querySelector("#home .gallery__new-card-btn");
 const deckViewSection = document.querySelector("#deck-view");
 const practiceButton = document.querySelector(".gallery__practice-btn");
 const carouselSection = document.querySelector("#carousel");
+const newDeckViewSection = document.querySelector("#new-deck-view");
 const notFoundSection = document.querySelector("#not-found");
 const mainContent = document.querySelector(".page__main-content");
 const page = document.querySelector(".page");
 const viewSections = [
   homeSection,
+  newDeckViewSection,
   deckViewSection,
   carouselSection,
   notFoundSection,
@@ -79,6 +82,11 @@ function router() {
 
   if (hash === "home" || hash === "") {
     renderHomeView();
+  } else if (hash === "new-deck" || hash === "new-deck-view") {
+    page.classList.remove("page_no-mobile-bar");
+    mainContent.classList.remove("page__main-content_location_carousel");
+    mainContent.classList.remove("page__main-content_location_deck-view");
+    showView(newDeckViewSection, "block");
   } else if (hash.startsWith("carousel/")) {
     const deckId = hash.split("/")[1];
     const deck = getDeckByID(deckId);
@@ -114,3 +122,7 @@ function router() {
 
 window.addEventListener("DOMContentLoaded", router);
 window.addEventListener("hashchange", router);
+
+newDeckButton.addEventListener("click", () => {
+  window.location.hash = "new-deck";
+});
